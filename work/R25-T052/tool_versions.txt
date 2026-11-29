@@ -1,0 +1,9 @@
+Runner Python: Python 3.14.7
+Pytest Environment Python: Python 3.12.14
+uv: uv 0.12.5 (210d1f678 2026-08-14 aarch64-apple-darwin)
+pytest: pytest 9.2.0
+pluggy: 1.7.0
+requests (system python3): 2.34.2
+Platform: darwin (macOS aarch64)
+Runner Command: python3 work/R25-T052/check.py
+Pytest Command: /Users/prateeksingh/.local/bin/uv run --with pytest --with requests pytest --tb=short -v /Users/prateeksingh/Python-1/tests/test_scrap_file.py
