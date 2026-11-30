@@ -5,7 +5,7 @@
 
 import requests
 
-
+# Contract: download(url, filename) streams HTTP response in 8192-byte chunks, skips empty chunks, writes binary to filename, prints status, returns None; catches RequestException only (not filesystem errors).
 def download(url, filename):
     try:
         with requests.get(url, stream=True, timeout=10) as response:

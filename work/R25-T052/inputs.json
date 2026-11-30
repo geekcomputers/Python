@@ -1,0 +1,62 @@
+{
+  "issue": "GitHub Issue #7 (R25-T052)",
+  "target_file": "scrap_file.py",
+  "function": "download(url, filename)",
+  "source_lines": {
+    "signature": 9,
+    "requests_get": 11,
+    "raise_for_status": 12,
+    "open_wb": 14,
+    "iter_content": 15,
+    "chunk_filter": 16,
+    "file_write": 17,
+    "success_print": 19,
+    "request_exception_handler": 21,
+    "failure_print": 22,
+    "example_url": 26,
+    "example_call": 27
+  },
+  "test_inputs": {
+    "module_level_example": {
+      "url": "https://avatars0.githubusercontent.com/u/29729380?s=400&v=4",
+      "filename": "avatar.jpg",
+      "chunks_utf8_or_hex": "avatar-bytes"
+    },
+    "smallest_successful_transfer": {
+      "url": "https://example.com/empty.bin",
+      "filename": "empty.bin",
+      "chunks": []
+    },
+    "smallest_non_empty_transfer": {
+      "url": "https://example.com/one.bin",
+      "filename": "one.bin",
+      "chunks": ["A"]
+    },
+    "ordinary_multi_chunk": {
+      "url": "https://example.com/data.txt",
+      "filename": "data.txt",
+      "chunks": ["hello ", "world"]
+    },
+    "empty_chunk_filtering": {
+      "url": "https://example.com/filtered.bin",
+      "filename": "filtered.bin",
+      "chunks": ["", "abc", ""]
+    },
+    "overwrite_existing_file": {
+      "url": "https://example.com/overwrite.bin",
+      "filename": "overwrite.bin",
+      "initial_contents": "old",
+      "chunks": ["new"]
+    },
+    "http_error": {
+      "url": "https://example.com/missing.bin",
+      "filename": "missing.bin",
+      "exception": "HTTPError('404 Client Error')"
+    },
+    "timeout_error": {
+      "url": "https://example.com/slow.bin",
+      "filename": "slow.bin",
+      "exception": "Timeout('Request timed out')"
+    }
+  }
+}
