@@ -5,22 +5,20 @@ from PyQt5.QtWidgets import *
 from PyQt5 import QtWidgets, uic
 from PyQt5.QtCore import *
 import httpx
-from bs4 import BeautifulSoup
 
 
 def getVal(cont1, cont2):
     # Extract currency codes from user input (format assumed like "USD- United States Dollar")
     cont1val = cont1.split("-")[1]
     cont2val = cont2.split("-")[1]
-    url = f"https://free.currconv.com/api/v7/convert?q={cont1val}_{cont2val}&compact=ultra&apiKey=b43a653672c4a94c4c26"
-    r = httpx.get(url)
-    htmlContent = r.content
-    soup = BeautifulSoup(htmlContent, "html.parser")
+    # free.currconv.com shut down its free servers; this endpoint returns the
+    # latest ECB reference rate ({"info": {"rate": 0.92}, ...}), ECB currencies only
+    url = f"https://allratestoday.com/api/compat/exchangerate-host/convert?from={cont1val}&to={cont2val}"
     try:
-        # Extract the numeric value from the response text
-        valCurr = float(soup.get_text().split(":")[1].removesuffix("}"))  # {USD:70.00}
+        r = httpx.get(url, timeout=10)
+        valCurr = float(r.json()["info"]["rate"])
     except Exception:
-        print("Server down.")
+        print("Rate not available for this pair, or server down.")
         exit()
     return valCurr
 
