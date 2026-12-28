@@ -23,11 +23,8 @@ convert degrees to radians : rad(deg)
 absolute value             : aval(n)
 """
 
-import sys
-
-## Imported math library to run sin(), cos(), tan() and other such functions in the calculator
-
-from fileinfo import raw_input
+import math  # used by the evaluated expression for sin(), cos(), tan() etc.
+import re
 
 
 def calc(term):
@@ -35,6 +32,15 @@ def calc(term):
     input: term of type str
     output: returns the result of the computed term.
     purpose: This function is the actual calculator and the heart of the application
+
+    >>> round(calc("Sin(20) + cOs(30)"), 6)
+    1.067197
+    >>> calc("sin(rad(90))")
+    1.0
+    >>> calc("sinh(0) + cosh(0)")
+    1.0
+    >>> calc("12 mod 5")
+    2
     """
 
     # This part is for reading and converting function expressions.
@@ -64,10 +70,8 @@ def calc(term):
         "e",
     ]
 
-    for func in functions:
-        if func in term:
-            withmath = "math." + func
-            term = term.replace(func, withmath)
+    # Match whole names only, so that "sin" does not also change "sinh".
+    term = re.sub(rf"\b({'|'.join(functions)})\b", r"math.\1", term)
 
     try:
         # here goes the actual evaluating.
@@ -110,19 +114,11 @@ def main():
         + "- 12mod3\n\nEnter quit to exit"
     )
 
-    if sys.version_info.major >= 3:
-        while True:
-            k = input("\nWhat is ")
-            if k == "quit":
-                break
-            result(k)
-
-    else:
-        while True:
-            k = raw_input("\nWhat is ")
-            if k == "quit":
-                break
-            result(k)
+    while True:
+        k = input("\nWhat is ")
+        if k == "quit":
+            break
+        result(k)
 
 
 if __name__ == "__main__":
