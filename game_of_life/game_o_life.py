@@ -10,7 +10,7 @@ Python:
   - 3.5
 
 Usage:
-  - $python3 game_o_life <canvas_size:int>
+  - $python3 game_o_life.py <canvas_size:int>
 
 Game-Of-Life Rules:
 
@@ -39,7 +39,7 @@ mpluse("TkAgg")
 from matplotlib import pyplot as plt
 from matplotlib.colors import ListedColormap
 
-usage_doc = "Usage of script: script_nama <size_of_canvas:int>"
+usage_doc = "Usage: python3 game_o_life.py <canvas_size:int>"
 
 choice = [0] * 100 + [1] * 10
 random.shuffle(choice)
@@ -115,7 +115,7 @@ def __judge_point(pt, neighbours):
 
 if __name__ == "__main__":
     if len(sys.argv) != 2:
-        raise Exception(usage_doc)
+        sys.exit(usage_doc)
 
     canvas_size = int(sys.argv[1])
     # main working structure of this module.
