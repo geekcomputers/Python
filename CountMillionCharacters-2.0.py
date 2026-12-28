@@ -9,17 +9,16 @@ import pprint
 
 
 def main():
-    file_input = input("File Name: ")
-    try:
-        with open(file_input, "r") as info:
-            count = collections.Counter(info.read().upper())
-    except FileNotFoundError:
-        print("Please enter a valid file name.")
-        main()
+    while True:
+        file_input = input("File Name: ")
+        try:
+            with open(file_input, "r") as info:
+                count = collections.Counter(info.read().casefold())
+            break
+        except FileNotFoundError:
+            print("Please enter a valid file name.")
 
-    value = pprint.pformat(count)
-    print(value)
-    exit()
+    pprint.pprint(count)
 
 
 if __name__ == "__main__":
