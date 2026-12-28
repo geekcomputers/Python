@@ -4,9 +4,17 @@ from urllib import request
 import pyttsx3
 
 import bs4  # Beautiful Soup for Web Scraping
-from win10toast import ToastNotifier
 
-toaster = ToastNotifier()
+# win10toast needs pywin32, so it only works on Windows
+try:
+    from win10toast import ToastNotifier
+
+    toaster = ToastNotifier()
+except ImportError as error:
+    print(f"Desktop notification disabled: {error}")
+    print("On Windows, run: pip install win10toast pywin32")
+    toaster = None
+
 # url from where we extrat data
 
 url = "http://www.cricbuzz.com/cricket-match/live-scores"
@@ -27,7 +35,8 @@ engine = pyttsx3.init()
 # testing
 engine.say("match score and result is")
 print(score[0], results[0])
-toaster.show_toast(title=score[0], msg=results[0])
+if toaster:
+    toaster.show_toast(title=score[0], msg=results[0])
 engine.runAndWait()
 
 

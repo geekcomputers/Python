@@ -7,10 +7,7 @@ file = sys.stdin.readline()
 with open(
     file.strip(),
 ) as F:
-    while True:
-        ch = F.readlines()
-        for i in ch:  # ch is the whole file,for i in ch gives lines, for j in i gives letters,for j in i.split gives words
-            print(i, end="")
-        else:
-            sys.stderr.write("End of file reached")
-            break
+    for line in F:  # iterating over the file gives one line at a time
+        print(line, end="")
+
+sys.stderr.write("End of file reached")

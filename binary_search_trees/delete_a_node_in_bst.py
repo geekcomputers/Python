@@ -4,8 +4,15 @@ from tree_node import Node
 
 
 # The above line imports the inorder_successor function from the inorder_successor.py file
-def delete_node(root: Node, val: int) -> Optional[Node]:
-    """This function deletes a node with value val from the BST"""
+def delete_node(root: Optional[Node], val: int) -> Optional[Node]:
+    """This function deletes a node with value val from the BST
+
+    The tree is returned unchanged if val is not in it.
+    """
+
+    # Empty tree, or val is not in the BST
+    if root is None:
+        return None
 
     # Search in the right subtree
     if root.data < val:

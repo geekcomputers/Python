@@ -1,29 +1,19 @@
-try:
-    input = raw_input
-except NameError:
-    pass
+from collections import Counter
 
 
 def count_chars(filename):
-    count = {}
-
-    with open(filename) as info:  # inputFile Replaced with filename
-        readfile = info.read()
-        for character in readfile.upper():
-            count[character] = count.get(character, 0) + 1
-
-    return count
+    with open(filename) as info:
+        return dict(Counter(info.read().casefold()))
 
 
 def main():
-    is_exist = True
-    # Try to open file if exist else raise exception and try again
-    while is_exist:
+    # Keep asking until the user exits; report files that do not exist
+    while True:
         try:
-            inputFile = input("File Name / (0)exit : ").strip()
-            if inputFile == "0":
+            input_file = input("File Name / (0)exit : ").strip()
+            if input_file == "0":
                 break
-            print(count_chars(inputFile))
+            print(count_chars(input_file))
         except FileNotFoundError:
             print("File not found...Try again!")
 
