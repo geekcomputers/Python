@@ -76,7 +76,7 @@ while True:
                                 isNegative = True
                                 num = num * (-1)
                         break
-        except ValueError or EOFError:
+        except (ValueError, EOFError):
                 print("Invalid Input\n")        
 
 
